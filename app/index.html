@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Real Black Friday Deals, Checked by Hand</title>
+<meta name="description" content="DealHound lists real Black Friday and Cyber Monday deals — each price checked on 28 Nov 2026 at its store or in a deals source that names the store, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Black Friday 2026 &middot; Nov 27 &ndash; Nov 30 &middot; Cyber Monday Nov 30</p>
+    <h1><span class="logo" aria-hidden="true">&#128269;</span> DealHound</h1>
+    <p class="tagline">Real Black Friday deals, checked by hand. No inflated &ldquo;was&rdquo; prices, no filler &mdash; every price was read at its store or in a deals source that names the store.</p>
+    <dl class="stats" id="stats">
+      <div><dt>Deals checked</dt><dd id="stat-deals">&ndash;</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">&ndash;</dd></div>
+      <div><dt>Categories</dt><dd id="stat-cats">&ndash;</dd></div>
+      <div><dt>Best discount</dt><dd id="stat-best">&ndash;</dd></div>
+      <div><dt>True lows</dt><dd id="stat-lows">&ndash;</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="controls" aria-label="Find a deal">
+    <div class="search-row">
+      <label class="search-box">
+        <span class="visually-hidden">Search deals</span>
+        <input type="search" id="q" placeholder="Search a product, brand or store&hellip; e.g. AirPods" autocomplete="off">
+      </label>
+      <label class="ctl">Store
+        <select id="store">
+          <option value="">All stores</option>
+        </select>
+      </label>
+      <label class="ctl">Min. discount
+        <select id="minoff">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="ctl">Sort by
+        <select id="sort">
+          <option value="verdict">Best verdict first</option>
+          <option value="pct">Biggest % off</option>
+          <option value="saved">Most dollars saved</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="list-view">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No deals match. Try clearing the search or lowering the minimum discount.</p>
+  </section>
+
+  <section id="detail-view" hidden></section>
+</main>
+
+<footer class="wrap foot">
+  <h2>How we check</h2>
+  <p>Every deal on this page was found and checked on <strong>28 Nov 2026</strong>. The price was read at the store itself or in a deals roundup that names the store &mdash; the source is shown on each deal. Prices move fast during Black Friday week and can sell out, so always confirm the price at the store before you pay.</p>
+  <p><strong>Verdicts:</strong> <span class="v true-low">True low</span> the lowest price the sources have seen for this product. <span class="v strong">Strong price</span> a deep cut, close to its lowest. <span class="v routine">Routine sale</span> a modest cut, a price this product hits often. <span class="v watch">Check first</span> the &ldquo;usual&rdquo; price is the store&rsquo;s own comparable value, not a price it sold at &mdash; judge it by the sale price alone.</p>
+  <p class="fine">DealHound is an independent deal finder. It is not affiliated with Amazon, Best Buy, Walmart, Target or any brand shown. Store names and product names belong to their owners. Prices in US dollars, before tax.</p>
+</footer>
+
+<script src="deals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
